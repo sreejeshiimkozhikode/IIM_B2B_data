@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Study 1 — Buyer–Supplier Servitization Survey</title>
+<style>
+  :root{
+    --ink:#1f2937; --sub:#4b5563; --muted:#6b7280; --accent:#0f766e; --bg:#f8fafc; --card:#ffffff;
+    --warn:#b91c1c; --ok:#065f46; --line:#e5e7eb;
+  }
+  html,body{margin:0;padding:0;background:var(--bg);font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:var(--ink); line-height:1.45}
+  .container{max-width:980px;margin:32px auto;padding:0 16px 48px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.03); padding:24px; margin-bottom:24px}
+  h1{font-size:28px;margin:0 0 12px}
+  h2{font-size:22px;margin:0 0 8px}
+  h3{font-size:18px;margin:16px 0 8px}
+  p, li{font-size:15.5px}
+  .meta{color:var(--muted)}
+  .scale-note{font-size:14px;color:var(--sub); margin-top:8px}
+  fieldset{border:1px solid var(--line); border-radius:10px; padding:16px; margin:16px 0}
+  legend{font-weight:600; color:var(--sub); padding:0 6px}
+  .item{padding:10px 0; border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0}
+  .q{font-weight:500}
+  .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .radios{display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-top:6px}
+  .pill{display:inline-block; padding:4px 10px; border:1px solid var(--line); border-radius:999px; color:var(--sub); font-size:12px}
+  .help{color:var(--muted); font-size:13px}
+  .hidden{display:none}
+  .notice{padding:12px 14px; border-radius:10px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; font-size:14px; margin-top:12px}
+  .success{padding:12px 14px; border-radius:10px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:14px; margin-top:12px}
+  .btnbar{display:flex; gap:12px; margin-top:16px}
+  button{background:var(--accent); color:white; border:0; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600}
+  button.subtle{background:#111827; color:#fff}
+  .muted{color:var(--muted)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .input{padding:8px 10px; border:1px solid var(--line); border-radius:8px; width:100%}
+  .section-tag{font-size:12px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:999px; margin-left:8px}
+  .req{color:#ef4444; font-weight:700}
+  .rev{color:#9333ea; font-weight:600; font-size:12px; margin-left:6px}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="card">
+    <h1>Study 1: Buyer–Supplier Servitization Survey</h1>
+    <p class="meta">Industrial Marketing Research | Confidential &amp; Anonymous</p>
+    <p>Dear Participant,</p>
+    <p>
+      Thank you for taking part in this academic study on buyer–supplier relationships in servitization contexts. Our goal is to understand how service mindset, psychological safety, relational resilience, joint learning, and digital integration shape innovation performance in interorganizational collaborations.
+    </p>
+    <p>
+      Your participation is voluntary. The survey is anonymous—no personally identifiable information will be collected or reported. Responses will be analysed in aggregate for research purposes only. The questionnaire should take approximately 15–20 minutes. There are no right or wrong answers; please respond honestly based on your experience in the specific buyer–supplier relationship you have in mind.
+    </p>
+    <p>
+      By proceeding, you confirm you have been in your current role for at least six months and consent to participate in this study. If you have any questions, please contact the research team.
+    </p>
+    <p class="muted">Thank you for your time and valuable insights.</p>
+  </div>
+
+  <div class="card">
+    <h2>Instructions</h2>
+    <p>Unless noted otherwise, use this 7-point scale:</p>
+    <p class="pill">1 = Strongly disagree</p>
+    <p class="pill">2 = Disagree</p>
+    <p class="pill">3 = Somewhat disagree</p>
+    <p class="pill">4 = Neither agree nor disagree</p>
+    <p class="pill">5 = Somewhat agree</p>
+    <p class="pill">6 = Agree</p>
+    <p class="pill">7 = Strongly agree</p>
+  </div>
+
+  <form id="surveyForm">
+
+    <div class="card" id="secA">
+      <h2>Welcome &amp; Eligibility <span class="section-tag">Section A</span></h2>
+      <fieldset>
+        <legend>A1. Role tenure <span class="req">*</span></legend>
+        <div class="item">
+          <div class="q">Have you been in your current role for at least 6 months?</div>
+          <div class="radios">
+            <label><input type="radio" name="A1_role_tenure" value="Yes" required> Yes</label>
+            <label><input type="radio" name="A1_role_tenure" value="No"> No</label>
+          </div>
+          <div id="termA1" class="notice hidden">Thank you for your interest. This survey is intended for respondents with at least 6 months in role.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>A2. Familiarity with this buyer–supplier relationship <span class="req">*</span></legend>
+        <div class="item">
+          <div class="q">I am familiar with the day-to-day operation of this buyer–supplier relationship.</div>
+          <div class="radios">
+            <span>1</span><input type="radio" name="A2_fam_dyad" value="1" required>
+            <input type="radio" name="A2_fam_dyad" value="2">
+            <input type="radio" name="A2_fam_dyad" value="3">
+            <input type="radio" name="A2_fam_dyad" value="4">
+            <input type="radio" name="A2_fam_dyad" value="5">
+            <input type="radio" name="A2_fam_dyad" value="6">
+            <input type="radio" name="A2_fam_dyad" value="7"><span>7</span>
+          </div>
+          <div class="help">Note: Require ≥ 5 to proceed to dyad sections.</div>
+          <div id="warnA2" class="notice hidden">Please proceed only if you are at least “Somewhat agree” (5) familiar with this relationship.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>A3. Familiarity with ecosystem digital connections <span class="req">*</span></legend>
+        <div class="item">
+          <div class="q">I am familiar with cross-firm digital connections in this ecosystem (APIs/EDI/shared dashboards/automated handoffs).</div>
+          <div class="radios">
+            <span>1</span><input type="radio" name="A3_fam_DI" value="1" required>
+            <input type="radio" name="A3_fam_DI" value="2">
+            <input type="radio" name="A3_fam_DI" value="3">
+            <input type="radio" name="A3_fam_DI" value="4">
+            <input type="radio" name="A3_fam_DI" value="5">
+            <input type="radio" name="A3_fam_DI" value="6">
+            <input type="radio" name="A3_fam_DI" value="7"><span>7</span>
+          </div>
+          <div class="help">If &lt; 5, the Digital Integration section will be skipped.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>A4. Attention check <span class="req">*</span></legend>
+        <div class="item">
+          <div class="q">To confirm attention, please select “Agree” for this item.</div>
+          <div class="radios">
+            <span>1</span><input type="radio" name="A4_attention" value="1" required>
+            <input type="radio" name="A4_attention" value="2">
+            <input type="radio" name="A4_attention" value="3">
+            <input type="radio" name="A4_attention" value="4">
+            <input type="radio" name="A4_attention" value="5">
+            <input type="radio" name="A4_attention" value="6">
+            <input type="radio" name="A4_attention" value="7"><span>7</span>
+          </div>
+          <div id="warnA4" class="notice hidden">Please select “Agree” (6) to confirm attention.</div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secB">
+      <h2>Psychological Safety (Dyad) <span class="section-tag">Section B</span></h2>
+      <p class="help">Referent: “In this buyer–supplier relationship…”</p>
+      <fieldset>
+        <legend>Adair et al., 2022</legend>
+        <div class="item">
+          <div class="q">B1. It is difficult to speak up if I perceive a problem with service delivery. <span class="rev">[Reverse-scored]</span></div>
+          <div class="radios" data-q="B1"></div>
+        </div>
+        <div class="item">
+          <div class="q">B2. It is easy for personnel on both sides to ask questions when there is something they do not understand.</div>
+          <div class="radios" data-q="B2"></div>
+        </div>
+        <div class="item">
+          <div class="q">B3. Disagreements in this engagement are appropriately resolved (i.e., not who is right but what is best for the service outcomes).</div>
+          <div class="radios" data-q="B3"></div>
+        </div>
+        <div class="item">
+          <div class="q">B4. The culture of this partnership makes it easy to learn from the errors of others.</div>
+          <div class="radios" data-q="B4"></div>
+        </div>
+        <div class="item">
+          <div class="q">B5. In this engagement, it is difficult to discuss errors. <span class="rev">[Reverse-scored]</span></div>
+          <div class="radios" data-q="B5"></div>
+        </div>
+        <div class="item">
+          <div class="q">B6. My suggestions about service quality would be acted upon if I expressed them to our joint leadership/contact points.</div>
+          <div class="radios" data-q="B6"></div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secC">
+      <h2>Service Mindset (Dyad) <span class="section-tag">Section C</span></h2>
+      <p class="help">Referent: “In this buyer–supplier relationship…” (core indicators C1–C5)</p>
+      <fieldset>
+        <legend>Iyer &amp; Johlke, 2015</legend>
+        <div class="item"><div class="q">C1. When issues arise, we and our partner inform each other promptly and openly to support service outcomes.</div><div class="radios" data-q="C1"></div></div>
+        <div class="item"><div class="q">C2. Performance or incident information is shared adequately and accurately to diagnose service problems.</div><div class="radios" data-q="C2"></div></div>
+        <div class="item"><div class="q">C3. We discuss constraints and risks candidly before they escalate in service delivery.</div><div class="radios" data-q="C3"></div></div>
+        <div class="item"><div class="q">C4. We can flexibly adjust service terms or processes when conditions change.</div><div class="radios" data-q="C4"></div></div>
+        <div class="item"><div class="q">C5. Under pressure, both parties propose workable alternatives rather than rigidly insisting on initial terms.</div><div class="radios" data-q="C5"></div></div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secD">
+      <h2>Relational Resilience (Dyad) <span class="section-tag">Section D</span></h2>
+      <p class="help">Referent: “In this buyer–supplier relationship…”</p>
+      <fieldset>
+        <legend>Chen, Xie, &amp; Liu, 2021</legend>
+        <div class="item"><div class="q">D1. Together with our partner, we create unique value for end-customers.</div><div class="radios" data-q="D1"></div></div>
+        <div class="item"><div class="q">D2. We proactively think from the end-customer perspective when coordinating with our partner.</div><div class="radios" data-q="D2"></div></div>
+        <div class="item"><div class="q">D3. We aim for shared prosperity between our company and our partner.</div><div class="radios" data-q="D3"></div></div>
+        <div class="item"><div class="q">D4. We have a good reciprocal relationship between our organizations’ teams.</div><div class="radios" data-q="D4"></div></div>
+        <div class="item"><div class="q">D6. We fully listen to and act on our partner’s advice during recovery and improvement decisions.</div><div class="radios" data-q="D6"></div></div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secE">
+      <h2>Joint Learning (Dyad) <span class="section-tag">Section E</span></h2>
+      <p class="help">Referent: “In this buyer–supplier relationship…”</p>
+      <fieldset>
+        <legend>Fang &amp; Zou, 2010</legend>
+        <div class="item"><div class="q">E1. We jointly establish relationship-specific systems, rules, and routines for delivering and improving our servitized offerings.</div><div class="radios" data-q="E1"></div></div>
+        <div class="item"><div class="q">E2. We maintain effective channels for frequent, open communication between our teams about technology, processes, and customer needs.</div><div class="radios" data-q="E2"></div></div>
+        <div class="item"><div class="q">E3. We blend our technical, managerial, and market knowledge to create new solutions neither party could develop alone.</div><div class="radios" data-q="E3"></div></div>
+        <div class="item"><div class="q">E4. We institutionalize what we learn together into shared procedures, playbooks, or digital systems used across the relationship.</div><div class="radios" data-q="E4"></div></div>
+        <div class="item"><div class="q">E5. Both firms actively encourage and recognize cross-firm learning behaviors (e.g., joint problem-solving, idea sharing, after-action reviews).</div><div class="radios" data-q="E5"></div></div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secF" class="hidden">
+      <h2>Digital Integration (Ecosystem) <span class="section-tag">Section F</span></h2>
+      <p class="help">Shown only if A3 ≥ 5. Referent: “Across our ecosystem/network (buyer, supplier, and platform/partners)…”. Source: Rai, Patnayakuni, & Seth (2006).</p>
+      <fieldset>
+        <legend>Inter-firm Systems &amp; Data</legend>
+        <div class="item"><div class="q">F1. Our firms’ service systems (e.g., CRM/ERP/FSM/IoT) are connected so data flows across partners in (near) real time.</div><div class="radios" data-q="F1"></div></div>
+        <div class="item"><div class="q">F2. We use common data formats/definitions, so information from different firms fits together without heavy rework.</div><div class="radios" data-q="F2"></div></div>
+        <div class="item"><div class="q">F3. Core service workflows (orders, tickets, asset status, SLAs) run digitally across firms with little/no manual re-entry.</div><div class="radios" data-q="F3"></div></div>
+        <div class="item"><div class="q">F4. All partners can see the same, up-to-date metrics on shared dashboards when they need to make decisions.</div><div class="radios" data-q="F4"></div></div>
+        <div class="item"><div class="q">F5. Events in one firm’s system automatically trigger the next step in a partner’s system (e.g., alerts, handoffs, updates).</div><div class="radios" data-q="F5"></div></div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secG">
+      <h2>Servitization Innovation Performance (Dyad) <span class="section-tag">Section G</span></h2>
+      <p class="help">Referent &amp; recall: “Thinking about the buyer–supplier relationship between our firm and [Partner Name], please indicate your agreement with each statement about the last 12 months.” (Storey &amp; Kelly, 2001; Menor &amp; Roth, 2008)</p>
+      <fieldset>
+        <legend>Innovation &amp; Commercial Outcomes</legend>
+        <div class="item"><div class="q">G1. This buyer–supplier relationship has introduced new or significantly improved services for customers in the last year.</div><div class="radios" data-q="G1"></div></div>
+        <div class="item"><div class="q">G2. Our joint solutions deliver novel value-in-use outcomes that were not available previously.</div><div class="radios" data-q="G2"></div></div>
+        <div class="item"><div class="q">G3. We have launched service features faster than our competitors because of this partnership.</div><div class="radios" data-q="G3"></div></div>
+        <div class="item"><div class="q">G4. The partnership has increased the share of revenue coming from services or service-enriched solutions.</div><div class="radios" data-q="G4"></div></div>
+        <div class="item"><div class="q">G5. Compared with last year, our service portfolio is more differentiated from rivals due to this partnership.</div><div class="radios" data-q="G5"></div></div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secH">
+      <h2>Respondent Information <span class="section-tag">Section H</span></h2>
+      <fieldset>
+        <legend>Role &amp; Function</legend>
+        <div class="grid2">
+          <div>
+            <label class="q">H1. Your organisation in this relationship</label><br/>
+            <select class="input" name="H1_org" required>
+              <option value="">Select…</option>
+              <option>Buyer</option>
+              <option>Supplier</option>
+              <option>Platform/Orchestrator</option>
+            </select>
+          </div>
+          <div>
+            <label class="q">H2. Your primary function</label><br/>
+            <select class="input" name="H2_fn" required>
+              <option value="">Select…</option>
+              <option>Service Operations</option>
+              <option>Customer Success / Key Account / Programme</option>
+              <option>Sales / Commercial</option>
+              <option>Product / Engineering</option>
+              <option>Supply Chain / Logistics</option>
+              <option>IT / Digital</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div>
+            <label class="q">H3. Job level</label><br/>
+            <select class="input" name="H3_level" required>
+              <option value="">Select…</option>
+              <option>Individual Contributor</option>
+              <option>Manager</option>
+              <option>Senior Manager</option>
+              <option>Director or Above</option>
+            </select>
+          </div>
+          <div>
+            <label class="q">H4. Organisational tenure (years)</label><br/>
+            <input type="number" min="0" class="input" name="H4_tenure" required />
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div>
+            <label class="q">H5. Industry experience (years)</label><br/>
+            <input type="number" min="0" class="input" name="H5_ind_exp" required />
+          </div>
+          <div>
+            <label class="q">H6. Time spent on this relationship (hours/week)</label><br/>
+            <input type="number" min="0" class="input" name="H6_hours" required />
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secI">
+      <h2>Relationship Descriptors &amp; Controls <span class="section-tag">Section I</span></h2>
+      <fieldset>
+        <legend>Context</legend>
+        <div class="grid2">
+          <div>
+            <label class="q">I1. Relationship length (years)</label><br/>
+            <input type="number" min="0" class="input" name="I1_len" required />
+          </div>
+          <div>
+            <label class="q">I2. Contract type</label><br/>
+            <select class="input" name="I2_contract" required>
+              <option value="">Select…</option>
+              <option>Time &amp; Materials</option>
+              <option>Fixed-Price</option>
+              <option>Outcome-Based</option>
+              <option>Hybrid</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label class="q">I3. Service scope (select all that apply)</label><br/>
+          <label><input type="checkbox" name="I3_scope" value="Break/Fix" /> Break/Fix</label>&nbsp;&nbsp;
+          <label><input type="checkbox" name="I3_scope" value="Preventive Maintenance" /> Preventive Maintenance</label>&nbsp;&nbsp;
+          <label><input type="checkbox" name="I3_scope" value="Advanced Analytics / Remote Monitoring" /> Advanced Analytics / Remote Monitoring</label>&nbsp;&nbsp;
+          <label><input type="checkbox" name="I3_scope" value="Outcome-Based Solution" /> Outcome-Based Solution</label>&nbsp;&nbsp;
+          <label><input type="checkbox" name="I3_scope" value="Other" /> Other</label>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div>
+            <label class="q">I4a. Our firm depends on the partner for achieving service outcomes.</label>
+            <div class="radios" data-q="I4a"></div>
+          </div>
+          <div>
+            <label class="q">I4b. The partner depends on our firm for achieving service outcomes.</label>
+            <div class="radios" data-q="I4b"></div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div>
+            <label class="q">I5. Importance of this relationship to our service revenue</label><br/>
+            <select class="input" name="I5_importance" required>
+              <option value="">Select…</option>
+              <option>&lt;5%</option>
+              <option>5–10%</option>
+              <option>10–20%</option>
+              <option>20–40%</option>
+              <option>&gt;40%</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secJ">
+      <h2>Ecosystem Context <span class="section-tag">Section J</span></h2>
+      <fieldset>
+        <legend>For Digital Integration context (any informed respondent)</legend>
+        <div class="grid2">
+          <div>
+            <label class="q">J1. Number of organisations actively involved in service delivery (including buyer, supplier, platform/partners)</label><br/>
+            <input type="number" min="1" class="input" name="J1_orgs" required />
+          </div>
+          <div>
+            <label class="q">J2. Presence of a platform/orchestrator</label><br/>
+            <select class="input" name="J2_platform" required>
+              <option value="">Select…</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div>
+            <label class="q">J3. Years since first digital connection across firms</label><br/>
+            <input type="number" min="0" class="input" name="J3_years" required />
+          </div>
+          <div>
+            <label class="q">J4. Approx. % of cross-firm transactions via API/EDI (optional)</label><br/>
+            <input type="number" min="0" max="100" class="input" name="J4_pct_api" />
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div><label class="q">J5. Number of distinct systems integrated across firms (ERP, FSM, CRM, IoT) (optional)</label><br/><input type="number" min="0" class="input" name="J5_systems"/></div>
+          <div><label class="q">J6. Integration uptime in the last 90 days (%) (optional)</label><br/><input type="number" min="0" max="100" class="input" name="J6_uptime"/></div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div><label class="q">J7. Approx. % of automated handoffs (vs manual re-entry) (optional)</label><br/><input type="number" min="0" max="100" class="input" name="J7_auto"/></div>
+          <div><label class="q">J8. Number of shared dashboards with active monthly users (optional)</label><br/><input type="number" min="0" class="input" name="J8_dash"/></div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card" id="secK">
+      <h2>Attention Check <span class="section-tag">Section K</span></h2>
+      <fieldset>
+        <legend>To confirm attention</legend>
+        <div class="item">
+          <div class="q">Please select “Somewhat agree” for this item.</div>
+          <div class="radios" data-q="K1"></div>
+          <div id="warnK1" class="notice hidden">Please select “Somewhat agree” (5) for this item.</div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="card">
+      <div class="btnbar">
+        <button type="submit">Submit</button>
+        <button type="button" class="subtle" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <div id="finalMsg" class="success hidden">Thank you for completing the survey!</div>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  function buildLikert(container, name){
+    const wrap = document.querySelector(container);
+    if(!wrap) return;
+    const g = document.createElement('div');
+    g.className = 'radios';
+    const labels = ['1','2','3','4','5','6','7'];
+    labels.forEach((lab,i)=>{
+      const id = name + '_' + (i+1);
+      const lbl = document.createElement('label');
+      const inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = name; inp.value = String(i+1); inp.required = true; inp.id = id;
+      lbl.appendChild(inp);
+      lbl.appendChild(document.createTextNode(' ' + lab));
+      g.appendChild(lbl);
+    });
+    wrap.replaceWith(g);
+  }
+
+  document.querySelectorAll('.radios[data-q]').forEach(div=>{
+    const name = div.getAttribute('data-q');
+    buildLikert('[data-q="'+name+'"]', name);
+  });
+
+  const form = document.getElementById('surveyForm');
+  const termA1 = document.getElementById('termA1');
+  const warnA2 = document.getElementById('warnA2');
+  const warnA4 = document.getElementById('warnA4');
+  const warnK1 = document.getElementById('warnK1');
+  const finalMsg = document.getElementById('finalMsg');
+  const secF = document.getElementById('secF');
+
+  function getVal(name){
+    const el = form.querySelector('[name="'+name+'"]:checked') || form.querySelector('[name="'+name+'"]');
+    return el ? el.value : null;
+  }
+
+  form.addEventListener('change', (e)=>{
+    if(e.target && e.target.name==='A3_fam_DI'){
+      const v = parseInt(getVal('A3_fam_DI') || '0', 10);
+      if(v >= 5){ secF.classList.remove('hidden'); }
+      else{ secF.classList.add('hidden'); }
+    }
+    if(e.target && e.target.name==='A1_role_tenure'){
+      const v = getVal('A1_role_tenure');
+      if(v === 'No'){ termA1.classList.remove('hidden'); }
+      else{ termA1.classList.add('hidden'); }
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', ()=>{
+    const v = parseInt(getVal('A3_fam_DI') || '0', 10);
+    if(!(v>=5)) secF.classList.add('hidden');
+  });
+
+  form.addEventListener('submit', (e)=>{
+    const a1 = getVal('A1_role_tenure');
+    if(a1 !== 'Yes'){
+      e.preventDefault();
+      termA1.classList.remove('hidden');
+      window.scrollTo({top: document.getElementById('secA').offsetTop - 12, behavior:'smooth'});
+      return;
+    }
+    const a2 = parseInt(getVal('A2_fam_dyad') || '0', 10);
+    if(a2 < 5){
+      e.preventDefault();
+      warnA2.classList.remove('hidden');
+      window.scrollTo({top: document.getElementById('secA').offsetTop - 12, behavior:'smooth'});
+      return;
+    }
+    const a4 = parseInt(getVal('A4_attention') || '0', 10);
+    if(a4 !== 6){
+      e.preventDefault();
+      warnA4.classList.remove('hidden');
+      window.scrollTo({top: document.getElementById('secA').offsetTop - 12, behavior:'smooth'});
+      return;
+    }
+    const k1 = parseInt(getVal('K1') || '0', 10);
+    if(k1 !== 5){
+      e.preventDefault();
+      warnK1.classList.remove('hidden');
+      window.scrollTo({top: document.getElementById('secK').offsetTop - 12, behavior:'smooth'});
+      return;
+    }
+    e.preventDefault();
+    finalMsg.classList.remove('hidden');
+    window.scrollTo({top: finalMsg.parentElement.offsetTop - 12, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>

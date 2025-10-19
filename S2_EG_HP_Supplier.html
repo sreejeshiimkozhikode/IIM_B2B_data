@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S2_EG_HP_Supplier</title>
+<style>
+  :root { --bg:#ffffff; --text:#111; --muted:#666; --line:#e6e6e6; --panel:#fafafa; --accent:#0a6;
+           --bubble-buy:#eef7e8; --bubble-sup:#eef2ff; }
+  * { box-sizing:border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; margin:24px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; border-bottom:2px solid var(--line); padding-bottom:6px; margin-top:18px; }
+  h3 { font-size:16px; color:#333; margin-top:14px; }
+  .meta { font-size:14px; margin-bottom:12px; }
+  .box { background:var(--panel); border:1px solid var(--line); padding:14px; border-radius:8px; margin:12px 0; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  .table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
+  .table th, .table td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+  .table th { background:#f7f7f7; }
+  .kpi { display:flex; gap:12px; flex-wrap:wrap; }
+  .kpi .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; min-width:190px; background:#fff; }
+  .sep { margin:18px 0; border:0; border-top:1px solid var(--line); }
+  .foot { font-size:12px; color:var(--muted); margin-top:24px; }
+
+  .chat-wrap { display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-top:10px; }
+  .chat { border:1px solid var(--line); border-radius:10px; overflow:hidden; height:480px; display:flex; flex-direction:column; }
+  .chat-header { background:#f9f9f9; border-bottom:1px solid var(--line); padding:10px 12px; font-weight:600; }
+  .chat-log { flex:1; padding:12px; overflow:auto; background:#fff; }
+  .msg { max-width:78%; padding:10px 12px; border-radius:12px; margin:8px 0; position:relative; }
+  .msg.buyer { background:var(--bubble-buy); align-self:flex-start; border:1px solid #e0e0e0; }
+  .msg.supplier { background:var(--bubble-sup); align-self:flex-end; border:1px solid #e0e0e0; }
+  .msg .by { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .chat-input { border-top:1px solid var(--line); padding:10px; background:#fafafa; }
+  .chat-input textarea { width:100%; height:60px; padding:8px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  .chat-input .actions { display:flex; gap:8px; margin-top:8px; }
+  .btn { padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:#0a6; }
+  .side { border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .side .hdr { background:#f9f9f9; border-bottom:1px solid var(--line); padding:10px 12px; font-weight:600; }
+  .side .bd { padding:12px; background:#fff; height:480px; overflow:auto; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:12px; margin:0 6px 6px 0; }
+  .warn { background:#fff8e1; border:1px solid #ffe082; padding:10px 12px; border-radius:6px; }
+</style>
+</head>
+<body>
+<h1>S2_EG_HP_Supplier</h1>
+<div class="meta"><strong>Condition:</strong> Exploration × Gain-Sharing × High Buyer Power × Supplier • <strong>Role:</strong> Supplier — <em>TechServ Experience Pvt. Ltd.</em></div>
+<div class="meta"><strong>Organisations:</strong> Buyer – <em>IndEquip Hospitality Group</em>; Supplier – <em>TechServ Experience Pvt. Ltd.</em> • Pilot Location: <em>MegaStay Hotel</em> • Session: ~30–35 minutes</div>
+<h2>Project Brief – Experience-as-a-Service (EaaS) Pilot</h2>
+<div class="box">
+  <p><strong>Context.</strong> IndEquip Hospitality Group is a national mid-market chain known for cost-efficient operations but struggling to differentiate on guest experience. MegaStay Hotel, a flagship franchise property, has seen guest-satisfaction fall from 82 to 74 over the last quarter, driven by delays at check-in, inconsistent room-prep quality, and slow complaint resolution. Occupancy remains stable, but repeat-stay intent has softened.</p>
+  <p><strong>Servitization shift.</strong> IndEquip and TechServ will co-develop an <em>Experience-as-a-Service (EaaS)</em> subscription: instead of one-time software licenses and ad-hoc training, the partners will deliver an ongoing <em>experience outcome</em>—measured by guest ratings, repeat-stay intent, and service-recovery time—bundling service design, staff enablement, and performance reporting into a single offering. The pilot shall produce a scalable blueprint that other IndEquip properties can adopt.</p>
+  <div class="grid">
+    <div>
+      <h3>Guest Journey (Simplified)</h3>
+      <ol>
+        <li>Pre-Arrival: Reservation confirmation &amp; expectations setting</li>
+        <li>Arrival &amp; Check-In: Queue, welcome script, room readiness</li>
+        <li>In-Stay: Housekeeping, amenities, complaint handling</li>
+        <li>Check-Out: Billing clarity, farewell script</li>
+        <li>Post-Stay: Feedback request, recovery offers, loyalty follow-up</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Pilot Targets (6 weeks)</h3>
+      <ul>
+        <li>Guest-satisfaction index (GSI) ↑ by ≥ 10 points (e.g., 74 → 84+)</li>
+        <li>Complaint closure time ≤ 2 hours (median)</li>
+        <li>Repeat-stay intent ↑ by ≥ 10 points</li>
+        <li>Service blueprint documented for scale across properties</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi">
+    <div class="card"><strong>Outcome Metric</strong><br/>GSI uplift (target ≥ +10)</div>
+    <div class="card"><strong>Recovery Metric</strong><br/>Median complaint closure ≤ 2h</div>
+    <div class="card"><strong>Loyalty Metric</strong><br/>Repeat-stay intent ↑ ≥ 10</div>
+    <div class="card"><strong>Readiness</strong><br/>≥ 5.5 / 7 (expert panel)</div>
+  </div>
+</div>
+
+<h2>Statement of Work – Exploration Frame (Service Innovation)</h2>
+<div class="box">
+  <p><strong>Commercials:</strong> ₹10,00,000 Base Fee • <strong>Duration:</strong> 4 weeks (co-design &amp; pilot preparation)</p>
+  <table class="table">
+    <thead><tr><th>Workstream</th><th>Activities</th><th>Deliverables</th></tr></thead>
+    <tbody>
+      <tr><td>Discovery</td><td>Map journey pain-points; shadow front-desk; listen to calls; scan feedback themes</td><td>Experience map &amp; pain-point brief</td></tr>
+      <tr><td>Design</td><td>Co-create welcome scripts, recovery playbooks, feedback micro-surveys</td><td>Service blueprint v1 + artefacts (scripts/templates)</td></tr>
+      <tr><td>Experimentation</td><td>Pilot A/B for check-in flow; test 2-hour recovery protocol; adjust based on signals</td><td>Pilot plan with success criteria</td></tr>
+      <tr><td>Enablement</td><td>Staff micro-training; supervisor checklists; daily stand-up format; role cards</td><td>Enablement pack + role responsibilities</td></tr>
+      <tr><td>Readiness</td><td>Baseline vs. target gap; risk log &amp; mitigations; rollout sequence</td><td>Readiness report &amp; Go/No-Go</td></tr>
+    </tbody>
+  </table>
+  <p class="warn"><strong>Evaluation weight:</strong> learning quality, validated improvement evidence, and collaboration effectiveness. Milestones may be refined jointly as discovery unfolds.</p>
+</div>
+
+<h2>Incentive Addendum – Gain-Sharing</h2>
+<div class="box">
+  <ul>
+    <li><strong>Performance Bonus:</strong> ₹5,00,000 shared equally (₹2.5 lakh each) if BOTH are achieved within 6 weeks:
+      <ul>
+        <li>Guest-satisfaction index (GSI) uplift ≥ 10 points</li>
+        <li>Median complaint closure time ≤ 2 hours</li>
+      </ul>
+    </li>
+    <li><strong>Verification:</strong> Joint steering committee validates results within 7 days post-pilot.</li>
+  </ul>
+</div>
+
+<h2>Governance Note – High Buyer Power</h2>
+<div class="box">
+  <p>The Buyer holds budget control and final approval on scope and milestones. The Supplier shall seek approvals through the agreed channel and document risks clearly.</p>
+</div>
+
+<h2>Role Brief – Supplier (TechServ Experience Pvt. Ltd.)</h2>
+<div class="box" style="background:#f6fbff;">
+  <p>The Buyer retains budget control and final approvals. Focus on operational soundness of the service blueprint, document risks, and seek timely decisions through the designated channel.</p>
+</div>
+
+<h2>Comprehension Check</h2>
+<ol>
+  <li><strong>What is the base fee?</strong><br/>
+    <label><input type="radio" name="q1"> ₹5 lakh</label>
+    <label><input type="radio" name="q1"> ₹10 lakh</label>
+    <label><input type="radio" name="q1"> ₹15 lakh</label>
+    <label><input type="radio" name="q1"> ₹20 lakh</label>
+  </li>
+  <li><strong>Which incentive applies?</strong><br/>
+    <label><input type="radio" name="q2"> Fixed fee only</label>
+    <label><input type="radio" name="q2"> ₹5 lakh shared bonus on meeting GSI and resolution targets</label>
+    <label><input type="radio" name="q2"> Penalty only</label>
+    <label><input type="radio" name="q2"> Buyer-only bonus</label>
+  </li>
+  <li><strong>Who approves milestone changes?</strong><br/>
+    <label><input type="radio" name="q3"> Buyer only</label>
+    <label><input type="radio" name="q3"> Supplier only</label>
+    <label><input type="radio" name="q3"> Both parties jointly (unless otherwise stated)</label>
+    <label><input type="radio" name="q3"> Client only</label>
+  </li>
+  <li><strong>Primary session outcome?</strong><br/>
+    <label><input type="radio" name="q5"> Price renegotiation memo</label>
+    <label><input type="radio" name="q5"> Supplier capability audit</label>
+    <label><input type="radio" name="q5"> Ready-to-pilot service blueprint and Go/No-Go</label>
+    <label><input type="radio" name="q5"> Technology RFQ</label>
+  </li>
+</ol>
+
+<h2>Measurement Section (to be completed by the participant)</h2>
+<h3>Manipulation Checks (7-point scale: 1 = Strongly Disagree, 7 = Strongly Agree)</h3>
+<table class="table">
+  <thead><tr><th>Item</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+  <tbody>
+    <tr><td>The contract emphasised experimentation and learning deliverables.</td>
+      <td><input type="radio" name="mc1"/></td><td><input type="radio" name="mc1"/></td><td><input type="radio" name="mc1"/></td>
+      <td><input type="radio" name="mc1"/></td><td><input type="radio" name="mc1"/></td><td><input type="radio" name="mc1"/></td><td><input type="radio" name="mc1"/></td></tr>
+    <tr><td>Our payoffs were aligned through a performance-linked bonus/revenue sharing.</td>
+      <td><input type="radio" name="mc2"/></td><td><input type="radio" name="mc2"/></td><td><input type="radio" name="mc2"/></td>
+      <td><input type="radio" name="mc2"/></td><td><input type="radio" name="mc2"/></td><td><input type="radio" name="mc2"/></td><td><input type="radio" name="mc2"/></td></tr>
+    <tr><td>The buyer held more decision authority than the supplier in this task.</td>
+      <td><input type="radio" name="mc3"/></td><td><input type="radio" name="mc3"/></td><td><input type="radio" name="mc3"/></td>
+      <td><input type="radio" name="mc3"/></td><td><input type="radio" name="mc3"/></td><td><input type="radio" name="mc3"/></td><td><input type="radio" name="mc3"/></td></tr>
+  </tbody>
+</table>
+
+<h3>Joint Learning (7-point scale)</h3>
+<table class="table">
+  <thead><tr><th>Item</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+  <tbody>
+    <tr><td>We exchanged information openly and in sufficient detail.</td>
+      <td><input type="radio" name="jl1"/></td><td><input type="radio" name="jl1"/></td><td><input type="radio" name="jl1"/></td>
+      <td><input type="radio" name="jl1"/></td><td><input type="radio" name="jl1"/></td><td><input type="radio" name="jl1"/></td><td><input type="radio" name="jl1"/></td></tr>
+    <tr><td>We developed a shared interpretation of the problem and solution.</td>
+      <td><input type="radio" name="jl2"/></td><td><input type="radio" name="jl2"/></td><td><input type="radio" name="jl2"/></td>
+      <td><input type="radio" name="jl2"/></td><td><input type="radio" name="jl2"/></td><td><input type="radio" name="jl2"/></td><td><input type="radio" name="jl2"/></td></tr>
+    <tr><td>We integrated what we learned into concrete next steps and responsibilities.</td>
+      <td><input type="radio" name="jl3"/></td><td><input type="radio" name="jl3"/></td><td><input type="radio" name="jl3"/></td>
+      <td><input type="radio" name="jl3"/></td><td><input type="radio" name="jl3"/></td><td><input type="radio" name="jl3"/></td><td><input type="radio" name="jl3"/></td></tr>
+  </tbody>
+</table>
+
+<h3>Self-Reported Outcome (7-point scale)</h3>
+<table class="table">
+  <thead><tr><th>Item</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+  <tbody>
+    <tr><td>The proposed Experience-as-a-Service model is novel relative to our current approach.</td>
+      <td><input type="radio" name="out1"/></td><td><input type="radio" name="out1"/></td><td><input type="radio" name="out1"/></td>
+      <td><input type="radio" name="out1"/></td><td><input type="radio" name="out1"/></td><td><input type="radio" name="out1"/></td><td><input type="radio" name="out1"/></td></tr>
+    <tr><td>The concept provides clear customer value to MegaStay Hotel’s guests.</td>
+      <td><input type="radio" name="out2"/></td><td><input type="radio" name="out2"/></td><td><input type="radio" name="out2"/></td>
+      <td><input type="radio" name="out2"/></td><td><input type="radio" name="out2"/></td><td><input type="radio" name="out2"/></td><td><input type="radio" name="out2"/></td></tr>
+    <tr><td>The concept is feasible to pilot within one month.</td>
+      <td><input type="radio" name="out3"/></td><td><input type="radio" name="out3"/></td><td><input type="radio" name="out3"/></td>
+      <td><input type="radio" name="out3"/></td><td><input type="radio" name="out3"/></td><td><input type="radio" name="out3"/></td><td><input type="radio" name="out3"/></td></tr>
+    <tr><td>Overall, the concept is ready for implementation (readiness).</td>
+      <td><input type="radio" name="out4"/></td><td><input type="radio" name="out4"/></td><td><input type="radio" name="out4"/></td>
+      <td><input type="radio" name="out4"/></td><td><input type="radio" name="out4"/></td><td><input type="radio" name="out4"/></td><td><input type="radio" name="out4"/></td></tr>
+  </tbody>
+</table>
+
+<h3>Covariates / Background</h3>
+<ul>
+  <li>Years of B2B services experience: <input type="text" size="6"/></li>
+  <li>Prior exposure to outcome-based contracts (number of projects): <input type="text" size="6"/></li>
+  <li>Prior collaboration with counterpart firm:
+    <label><input type="radio" name="collab" value="yes"/> Yes</label>
+    <label><input type="radio" name="collab" value="no"/> No</label>
+  </li>
+  <li>Baseline trust in counterpart (1–7):
+    <select><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+  </li>
+  <li>Familiarity with service design tools (1–7):
+    <select><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+  </li>
+  <li>Perceived market uncertainty at MegaStay (1–7):
+    <select><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+  </li>
+</ul>
+
+<h2>Simulation Workspace (Chat)</h2>
+<div class="chat-wrap">
+  <div class="chat">
+    <div class="chat-header">Buyer–Supplier Co-Design Chat (EaaS Pilot)</div>
+    <div class="chat-log">
+      <div class="msg buyer">
+        <div class="by">Buyer • 09:02</div>
+        Our guest ratings fell last quarter—check-in delays and slow recovery are key drivers. Can we rework the arrival flow first?
+      </div>
+      <div class="msg supplier">
+        <div class="by">Supplier • 09:03</div>
+        Yes. I suggest a concierge script + fast-lane check-in for loyalty guests. We can add a simple QR feedback prompt at checkout.
+      </div>
+      <div class="msg buyer">
+        <div class="by">Buyer • 09:06</div>
+        Good. For recovery, can we commit to a 2-hour closure target with supervisor alerts at 60 minutes?
+      </div>
+      <div class="msg supplier">
+        <div class="by">Supplier • 09:08</div>
+        Feasible. We will design an escalation playbook and a daily huddle checklist to keep focus on open cases.
+      </div>
+    </div>
+    <div class="chat-input">
+      <textarea placeholder="Type here to coordinate journey design, enablement, and the Go/No-Go decision…"></textarea>
+      <div class="actions">
+        <button class="btn">Attach note</button>
+        <button class="btn">Add milestone</button>
+        <button class="btn primary">Submit Go/No-Go + Readiness</button>
+      </div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="hdr">Issue Tracker</div>
+    <div class="bd">
+      <div class="pill">Arrival script redesign</div>
+      <div class="pill">2-hour recovery playbook</div>
+      <div class="pill">Daily huddle checklist</div>
+      <div class="pill">Repeat-stay follow-up</div>
+      <p style="margin-top:10px;"><strong>Readiness Score (1–7):</strong> <input type="text" size="4"/> &nbsp; <button class="btn">Save</button></p>
+    </div>
+  </div>
+</div>
+
+<hr class="sep"/>
+<h2>Workspace Guide</h2>
+<p>This workspace simulates a real co-design session between <em>IndEquip Hospitality Group</em> (Buyer) and <em>TechServ Experience Pvt. Ltd.</em> (Supplier). Work professionally under the specified contract and governance terms.</p>
+<h3>Session Workflow</h3>
+<ol>
+  <li><strong>Diagnosis:</strong> Align on drivers of guest dissatisfaction; define success criteria.</li>
+  <li><strong>Redesign:</strong> Co-create scripts, recovery playbooks, and follow-up processes.</li>
+  <li><strong>Integration:</strong> Assign roles, define hand-offs and daily cadence.</li>
+  <li><strong>Readiness:</strong> Agree a 1–7 readiness score with brief justification.</li>
+  <li><strong>Decision:</strong> Submit the joint Go/No-Go recommendation.</li>
+</ol>
+<h3>Behavioural Expectations</h3>
+<ul>
+  <li>Be respectful and substantive; balance assertiveness with collaboration.</li>
+  <li>Keep the discussion aligned to outcomes and the contractual frame.</li>
+  <li>Document reasoning to maintain traceability of decisions.</li>
+</ul>
+<h3>Submission</h3>
+<p>Upload the readiness score and short justification before exiting. Buyer and Supplier responses will be matched for analysis.</p>
+<hr class="sep"/>
+
+<h2>Researcher Notes (Internal Use Only)</h2>
+<p><strong>Filename:</strong> S2_EG_HP_Supplier.html<br/>
+<strong>Condition:</strong> Exploration × Gain-Sharing × High Buyer Power × Supplier<br/>
+<strong>Outcomes:</strong> Time-to-Approval (system) + Blinded Readiness Ratings (expert panel)<br/>
+<strong>Process Measures:</strong> Joint learning (behavioural + perceptual), manipulation checks</p>
+
+<p class="foot">© Study 2 – Hospitality Servitization: Converting Joint Learning into Commercialized Experience-as-a-Service.</p>
+</body>
+</html>
